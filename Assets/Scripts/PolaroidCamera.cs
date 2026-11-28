@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -71,13 +72,13 @@ public class PolaroidCamera : MonoBehaviour
             GameObject photographedObject = hitInfo.collider.gameObject;
 
             Debug.Log("Took picture");
-            Texture2D photo = CapturePhoto();
 
-            journalScript.OpenJournal();
-            cameraOut = false;
-            cameraOverlay.SetActive(false);
-
-            journalScript.AddPhoto(photographedObject.tag, photo);
+            if (!CameraSettings.Instance.isAuto)
+            {
+                StartCoroutine(ThreeSecondPhoto(photographedObject));
+                return;
+            }
+            StorePhoto(photographedObject);
         }
     }
 
@@ -103,6 +104,24 @@ public class PolaroidCamera : MonoBehaviour
         RenderTexture.active = previousActive;
 
         return photo;
+    }
+
+    public void StorePhoto(GameObject photographedObject)
+    {
+        Texture2D photo = CapturePhoto();
+
+        journalScript.OpenJournal(); 
+        cameraOut = false;
+        cameraOverlay.SetActive(false);
+
+        journalScript.AddPhoto(photographedObject.tag, photo);
+    }
+
+    IEnumerator ThreeSecondPhoto(GameObject photographedObject)
+    {
+        yield return new WaitForSeconds(3.0f);
+
+        StorePhoto(photographedObject);
     }
 
     // Update is called once per frame
