@@ -31,6 +31,7 @@ public class FerrisWheel : MonoBehaviour
             stopping = false;
             currentAngle += spinSpeed * Time.deltaTime;
         }
+        // if the lever was just turned off, start stopping
         else if (wasOn && !lever.isOn)
         {
             // Find the next stopping position
@@ -40,11 +41,7 @@ public class FerrisWheel : MonoBehaviour
 
         if (stopping)
         {
-            currentAngle = Mathf.MoveTowards(
-                currentAngle,
-                targetAngle,
-                spinSpeed * Time.deltaTime
-            );
+            currentAngle = Mathf.MoveTowards(currentAngle, targetAngle, spinSpeed * Time.deltaTime);
 
             if (Mathf.Approximately(currentAngle, targetAngle))
             {
