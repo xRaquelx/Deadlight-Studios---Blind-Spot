@@ -8,6 +8,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Looking")]
     public Transform cameraTransform;
+    public Transform polaroidCameraTransform;
     public float mouseSensitivity = 0.1f;
     public float stickSensitivity = 150f;
     public float minPitch = -80f;
@@ -51,6 +52,7 @@ public class PlayerMovement : MonoBehaviour
         // Up/down tilts only the camera
         pitch = Mathf.Clamp(pitch - look.y, minPitch, maxPitch);
         cameraTransform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+        polaroidCameraTransform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
     }
 
     void HandleMovement()
