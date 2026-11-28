@@ -55,7 +55,6 @@ public class PolaroidCamera : MonoBehaviour
         // if the camera is out, make it not out
         cameraOut = !cameraOut;
         cameraOverlay.SetActive(cameraOut);
-        Debug.Log("Camera toggled?: " + cameraOut);
 
         // animation of pulling it out/putting away
     }

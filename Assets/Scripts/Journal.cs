@@ -47,10 +47,16 @@ public class Journal : MonoBehaviour
         journalOpen = !journalOpen;
         journal.SetActive(journalOpen);
     }
-
-    public void AddPhoto(string photoName, Texture2D photo)
+    public void OpenJournal()
     {
-        switch (photoName)
+        journal.SetActive(true);
+        journalOpen = true;
+    }
+    
+    // checks the photos tag 
+    public void AddPhoto(string photoTag, Texture2D photo)
+    {
+        switch (photoTag)
         {
             case "Cube":
                 cubePhoto.texture = photo;
@@ -62,14 +68,7 @@ public class Journal : MonoBehaviour
                 cylinderPhoto.texture = photo;
                 break;
             default:
-                Debug.Log("No journal slot for: " + photoName);
                 break;
         }
-    }
-
-    public void OpenJournal()
-    {
-        journal.SetActive(true);
-        journalOpen = true;
     }
 }
