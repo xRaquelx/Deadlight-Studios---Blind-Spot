@@ -5,13 +5,13 @@ using System.Collections;
 public class PlayerKillSequence : MonoBehaviour
 {
     [Header("References")]
-    public Transform jester;
-    public Transform cameraTransform;
-    public Transform killCameraPosition;
+    [SerializeField] private Transform jester;
+    [SerializeField] private Transform cameraTransform;
+    [SerializeField] private Transform killCameraPosition;
 
     [Header("Settings")]
-    public float rotationSpeed = 5f;
-    public float cameraMoveSpeed = 3f;
+    [SerializeField] private float rotationSpeed = 5f;
+    [SerializeField] private float cameraMoveSpeed = 3f;
 
     private bool isBeingKilled;
 
@@ -22,7 +22,6 @@ public class PlayerKillSequence : MonoBehaviour
         isBeingKilled = true;
 
         // Disable player movement
-        // Replace PlayerMovement with your movement script name
         GetComponent<PlayerMovement>().enabled = false;
 
         StartCoroutine(KillSequence());
@@ -30,7 +29,7 @@ public class PlayerKillSequence : MonoBehaviour
 
     IEnumerator KillSequence()
     {
-        // Turn player towards the Jester
+        // Turn player towards Jester
         Vector3 direction = jester.position - transform.position;
         direction.y = 0f;
 
@@ -50,9 +49,7 @@ public class PlayerKillSequence : MonoBehaviour
         transform.rotation = targetRotation;
 
         // Move camera to the kill camera position
-        while (Vector3.Distance(
-            cameraTransform.position,
-            killCameraPosition.position) > 0.05f)
+        while (Vector3.Distance(cameraTransform.position, killCameraPosition.position) > 0.05f)
         {
             cameraTransform.position = Vector3.Lerp(
                 cameraTransform.position,
