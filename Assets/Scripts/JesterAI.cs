@@ -55,7 +55,6 @@ public class JesterAI : MonoBehaviour
     public float wanderAttackWait = 2f;
     private bool isWaiting;
 
-    private bool waitingAtWanderPoint = false;
 
 
 
@@ -129,6 +128,7 @@ public class JesterAI : MonoBehaviour
         activated = true;
         state = State.Wander;
         animator.SetBool("Idle", false);
+        animator.SetBool("Wander", true);
 
         agent.speed = wanderSpeed;
         agent.isStopped = false;
@@ -139,8 +139,6 @@ public class JesterAI : MonoBehaviour
     void DoWander()
     {
         agent.speed = wanderSpeed;
-
-        if (waitingAtWanderPoint) return;
 
         agent.isStopped = false;
 
@@ -274,8 +272,6 @@ public class JesterAI : MonoBehaviour
 
     IEnumerator WaitAtWanderDestination()
     {
-        waitingAtWanderPoint = true;
-
         agent.isStopped = true;
         agent.ResetPath();
 
@@ -292,7 +288,6 @@ public class JesterAI : MonoBehaviour
 
         agent.isStopped = false;
         animator.SetBool("Wander", true);
-        waitingAtWanderPoint = false;
     }
 
     IEnumerator WaitAfterAttack()
