@@ -26,33 +26,31 @@ public class JesterAI : MonoBehaviour
     [Header("Movement")]
     public float wanderSpeed = 1.5f;
     public float chaseSpeed = 3.5f;
-    public float attackRadius = 5f;
 
     [Header("Wandering")]
-    public float wanderRadius = 12f;
-    public float wanderChangeInterval = 10f;
-    private float wanderTimer;
+    public float wanderRadius = 40f;
 
     [Header("Investigation")]
     public float playerDetectRadius = 3f;
     public float soundStoppingDistance = 5f;
 
-    [Header("Spawning")]
-    public float spawnDelay = 3f;
-    private float spawnAt;
-
-    [Header("Attacking")]
-    private bool activated; 
-    private bool hasKilledPlayer;
-
     private Vector3 soundPosition;
     private SoundPriority currentSoundPriority = SoundPriority.Low;
 
-    [Header("Waiting")]
+    [Header("Spawning")]
+    public float spawnDelay = 3f;
+    private float spawnAt;
+    private bool activated;
+
+    [Header("Attacking")]
+    public float attackRadius = 5f;
     public float attackTime = 3f;
+    private bool hasKilledPlayer;
+    public float wanderAttackWait = 2f;
+
+    [Header("Waiting")]
     public float minWanderIdleWait = 2f;
     public float maxWanderIdleWait = 6f;
-    public float wanderAttackWait = 2f;
     private bool isWaiting;
 
 
@@ -118,7 +116,7 @@ public class JesterAI : MonoBehaviour
                 KillPlayer();
                 break;
             case State.Attack:
-                DoAttack(); 
+                DoAttack();
                 break;
         }
     }
@@ -134,6 +132,8 @@ public class JesterAI : MonoBehaviour
 
         PickWanderDestination();
     }
+
+    // ------------ STATE BEHAVIOURS -------------------------------------------------------
 
     void DoWander()
     {
@@ -184,13 +184,11 @@ public class JesterAI : MonoBehaviour
             agent.isStopped = true;
             agent.ResetPath();
 
-            Debug.Log("Jester reached sound position.");
-
             state = State.Attack;
             StartCoroutine(WaitAfterAttack());
             return;
         }
-        
+
         agent.isStopped = false;
         animator.SetBool("Investigate", true);
     }
@@ -206,20 +204,18 @@ public class JesterAI : MonoBehaviour
 
         hasKilledPlayer = true;
 
-        Debug.Log("KILL PLAYER CALLED!");
-
         agent.isStopped = true;
         agent.ResetPath();
 
-        animator.SetBool("Kill", true);
-
-        Debug.Log("Kill: " + animator.GetBool("Kill"));
+        animator.SetTrigger("Kill");
     }
+
+
+
+    // ----------- WANDER MOVEMENT -----------------------------------------------------
 
     void PickWanderDestination()
     {
-        wanderTimer = wanderChangeInterval;
-
         Vector3 randomPoint = transform.position + new Vector3(
             Random.Range(-wanderRadius, wanderRadius),
             0f,
@@ -238,6 +234,8 @@ public class JesterAI : MonoBehaviour
         }
     }
 
+
+    // ----------- SOUND DETECTION ---------------------------------------------------------------
 
     private void HearSound(Vector3 position, float radius, SoundPriority priority)
     {
@@ -266,6 +264,10 @@ public class JesterAI : MonoBehaviour
         agent.ResetPath();
         agent.SetDestination(soundPosition);
     }
+
+
+
+    // --------- COROUTINES / WAITING -----------------------------------------------------------------
 
     IEnumerator WaitAtWanderDestination()
     {
@@ -298,7 +300,7 @@ public class JesterAI : MonoBehaviour
 
         animator.SetBool("Idle", true);
         animator.SetBool("Attack", false);
-        
+
         yield return new WaitForSeconds(wanderAttackWait);
 
         animator.SetBool("Idle", false);
@@ -310,11 +312,27 @@ public class JesterAI : MonoBehaviour
         agent.speed = wanderSpeed;
         agent.isStopped = false;
 
-        // Reset timer before choosing a destination
-        wanderTimer = wanderChangeInterval;
-
         PickWanderDestination();
 
         isWaiting = false;
+    }
+
+
+    /// <summary>
+    ///  GIZMOS
+    /// </summary>
+    private void OnDrawGizmosSelected()
+    {
+        // Player detection radius
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, playerDetectRadius);
+
+        // Wander radius
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, wanderRadius);
+
+        // Attack radius
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireSphere(transform.position, attackRadius);
     }
 }
