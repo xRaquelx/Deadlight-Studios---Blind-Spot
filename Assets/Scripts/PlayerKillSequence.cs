@@ -8,10 +8,12 @@ public class PlayerKillSequence : MonoBehaviour
     [SerializeField] private Transform jester;
     [SerializeField] private Transform cameraTransform;
     [SerializeField] private Transform killCameraPosition;
+    [SerializeField] private BloodEffect bloodEffect;
 
     [Header("Settings")]
     [SerializeField] private float rotationSpeed = 5f;
     [SerializeField] private float cameraMoveSpeed = 3f;
+    [SerializeField] private float bloodDelay = 4f;
 
     private bool isBeingKilled;
 
@@ -68,5 +70,9 @@ public class PlayerKillSequence : MonoBehaviour
 
         cameraTransform.position = killCameraPosition.position;
         cameraTransform.rotation = killCameraPosition.rotation;
+
+        yield return new WaitForSeconds(bloodDelay);
+
+        bloodEffect.ShowBlood();
     }
 }

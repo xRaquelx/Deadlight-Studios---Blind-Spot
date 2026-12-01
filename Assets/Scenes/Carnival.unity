@@ -9939,8 +9939,10 @@ MonoBehaviour:
   jester: {fileID: 1535980996}
   cameraTransform: {fileID: 415530857}
   killCameraPosition: {fileID: 1372583344}
+  bloodEffect: {fileID: 1543655802}
   rotationSpeed: 5
   cameraMoveSpeed: 3
+  bloodDelay: 4.1
 --- !u!114 &468442164
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28915,15 +28917,15 @@ MonoBehaviour:
   largeSplats: {fileID: 339249432}
   bloodSmear: {fileID: 695153654}
   smearRevealMask: {fileID: 969913135}
-  smallSplatDelay: 1
-  largeSplatDelay: 2
-  smearDelay: 3
-  holdDuration: 1.5
-  fadeOutDuration: 1.2
-  smallSplatDuration: 0.12
-  largeSplatDuration: 0.12
-  smearDuration: 0.15
-  pulseSpeed: 10
+  smallSplatDelay: 0.05
+  largeSplatDelay: 0.1
+  smearDelay: 0.15
+  holdDuration: 3
+  fadeOutDuration: 0.2
+  smallSplatDuration: 0.03
+  largeSplatDuration: 0.03
+  smearDuration: 0.08
+  pulseSpeed: 4
   pulseAmount: 0.15
 --- !u!1 &1547170633
 GameObject:
