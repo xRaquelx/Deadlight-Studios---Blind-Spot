@@ -42,11 +42,13 @@ public class JesterAI : MonoBehaviour
     private float spawnAt;
     private bool activated;
 
-    [Header("Attacking")]
+    [Header("Attacking / Kill")]
     public float attackRadius = 5f;
     public float attackTime = 3f;
     private bool hasKilledPlayer;
     public float wanderAttackWait = 2f;
+    public PlayerKillSequence playerKillSequence;
+
 
     [Header("Waiting")]
     public float minWanderIdleWait = 2f;
@@ -208,6 +210,8 @@ public class JesterAI : MonoBehaviour
         agent.ResetPath();
 
         animator.SetTrigger("Kill");
+
+        playerKillSequence.StartKillSequence();
     }
 
 
