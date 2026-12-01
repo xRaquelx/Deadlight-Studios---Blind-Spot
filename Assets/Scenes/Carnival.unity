@@ -9735,10 +9735,11 @@ GameObject:
   - component: {fileID: 468442160}
   - component: {fileID: 468442159}
   - component: {fileID: 468442158}
+  - component: {fileID: 468442164}
   - component: {fileID: 468442157}
   - component: {fileID: 468442156}
-  - component: {fileID: 468442155}
   - component: {fileID: 468442154}
+  - component: {fileID: 468442163}
   m_Layer: 0
   m_Name: Player (1)
   m_TagString: Untagged
@@ -9766,25 +9767,6 @@ MonoBehaviour:
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
   m_AffectedAgents: ffffffffi
---- !u!114 &468442155
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 468442153}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7da3c519724a1d34ebe8593ca1f733c5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 10
-  cameraTransform: {fileID: 415530857}
-  polaroidCameraTransform: {fileID: 618511835}
-  mouseSensitivity: 0.1
-  stickSensitivity: 150
-  minPitch: -80
-  maxPitch: 80
 --- !u!114 &468442156
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9942,6 +9924,42 @@ Transform:
   - {fileID: 618511835}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+--- !u!114 &468442163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 468442153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7faeb52b6dd155c41a72b60174fe52b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerKillSequence
+  jester: {fileID: 1535980996}
+  cameraTransform: {fileID: 415530857}
+  killCameraPosition: {fileID: 1372583344}
+  rotationSpeed: 5
+  cameraMoveSpeed: 3
+--- !u!114 &468442164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 468442153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7da3c519724a1d34ebe8593ca1f733c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  moveSpeed: 10
+  cameraTransform: {fileID: 415530857}
+  polaroidCameraTransform: {fileID: 618511835}
+  mouseSensitivity: 0.1
+  stickSensitivity: 150
+  minPitch: -80
+  maxPitch: 80
 --- !u!1 &474812089
 GameObject:
   m_ObjectHideFlags: 0
@@ -25784,6 +25802,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b6da730590377e04f9336e19ec913e11, type: 3}
   m_PrefabInstance: {fileID: 1368519687}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1372583343
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1372583344}
+  m_Layer: 0
+  m_Name: KillCameraPosition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1372583344
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1372583343}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.0000000018626451, y: 0.99739623, z: 0.072117, w: 0.000000014901161}
+  m_LocalPosition: {x: 0, y: 0.932, z: 1.053}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1535980996}
+  m_LocalEulerAnglesHint: {x: -8.271, y: 180, z: 0}
 --- !u!1 &1373106361
 GameObject:
   m_ObjectHideFlags: 0
@@ -28416,7 +28465,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3799168816e59427d908ada10c6da111, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1372583344}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3799168816e59427d908ada10c6da111, type: 3}
       insertIndex: -1
@@ -28457,6 +28509,7 @@ MonoBehaviour:
   attackRadius: 15
   attackTime: 5
   wanderAttackWait: 3
+  playerKillSequence: {fileID: 468442163}
   minWanderIdleWait: 4
   maxWanderIdleWait: 6
 --- !u!95 &1535980994
@@ -28503,6 +28556,11 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!4 &1535980996 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3799168816e59427d908ada10c6da111, type: 3}
+  m_PrefabInstance: {fileID: 1535980991}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1539425208
 PrefabInstance:
   m_ObjectHideFlags: 0
