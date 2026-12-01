@@ -1182,9 +1182,9 @@ GameObject:
   - component: {fileID: 950020812}
   - component: {fileID: 950020811}
   - component: {fileID: 950020816}
-  - component: {fileID: 950020815}
   - component: {fileID: 950020817}
   - component: {fileID: 950020818}
+  - component: {fileID: 950020819}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1289,25 +1289,6 @@ Transform:
   - {fileID: 1885592111}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
---- !u!114 &950020815
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 950020810}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7da3c519724a1d34ebe8593ca1f733c5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 10
-  cameraTransform: {fileID: 1394201845}
-  polaroidCameraTransform: {fileID: 1885592111}
-  mouseSensitivity: 0.1
-  stickSensitivity: 150
-  minPitch: -80
-  maxPitch: 80
 --- !u!143 &950020816
 CharacterController:
   m_ObjectHideFlags: 0
@@ -1368,6 +1349,25 @@ MonoBehaviour:
   cameraOverlay: {fileID: 15432301}
   polaroidCamera: {fileID: 1885592114}
   photoRenderTexture: {fileID: 8400000, guid: 5b162165ad971ce47b267a14e8e6a5de, type: 2}
+--- !u!114 &950020819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950020810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7da3c519724a1d34ebe8593ca1f733c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  moveSpeed: 10
+  cameraTransform: {fileID: 1394201845}
+  polaroidCameraTransform: {fileID: 1885592111}
+  mouseSensitivity: 0.1
+  stickSensitivity: 150
+  minPitch: -80
+  maxPitch: 80
 --- !u!1 &1035249786
 GameObject:
   m_ObjectHideFlags: 0
