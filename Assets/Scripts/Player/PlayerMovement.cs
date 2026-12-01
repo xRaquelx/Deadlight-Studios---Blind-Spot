@@ -5,6 +5,7 @@ public class PlayerMovement : MonoBehaviour
 {
     [Header("Movement")]
     public float moveSpeed = 10f;
+    public float gravity = -50f;
 
     [Header("Looking")]
     public Transform cameraTransform;
@@ -14,12 +15,35 @@ public class PlayerMovement : MonoBehaviour
     public float minPitch = -80f;
     public float maxPitch = 80f;
 
+    [Header("Animation")]
+    public Animator animator;
+    public float animationDampTime = 0.1f;
+
+    private static readonly int SpeedHash = Animator.StringToHash("Speed");
+
     private CharacterController controller;
     private float pitch;
+    private float verticalVelocity;
+    private bool animatorHasSpeed;
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
+
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+
+        if (animator != null)
+        {
+            foreach (AnimatorControllerParameter p in animator.parameters)
+            {
+                if (p.nameHash == SpeedHash && p.type == AnimatorControllerParameterType.Float)
+                    animatorHasSpeed = true;
+            }
+
+            if (!animatorHasSpeed)
+                Debug.LogWarning("PlayerMovement: Morgan's Animator has no float parameter called \"Speed\", so the walk animation won't be driven.", this);
+        }
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -51,8 +75,10 @@ public class PlayerMovement : MonoBehaviour
 
         // Up/down tilts only the camera
         pitch = Mathf.Clamp(pitch - look.y, minPitch, maxPitch);
-        cameraTransform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
-        polaroidCameraTransform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+        if (cameraTransform != null)
+            cameraTransform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+        if (polaroidCameraTransform != null)
+            polaroidCameraTransform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
     }
 
     void HandleMovement()
@@ -102,6 +128,15 @@ public class PlayerMovement : MonoBehaviour
 
         Vector3 movement = transform.right * input.x + transform.forward * input.y;
 
+        if (controller.isGrounded && verticalVelocity < 0f)
+            verticalVelocity = -2f;
+
+        verticalVelocity += gravity * Time.deltaTime;
+        movement.y = verticalVelocity;
+
         controller.Move(movement * moveSpeed * Time.deltaTime);
+
+        if (animator != null && animatorHasSpeed)
+            animator.SetFloat(SpeedHash, input.magnitude, animationDampTime, Time.deltaTime);
     }
 }
