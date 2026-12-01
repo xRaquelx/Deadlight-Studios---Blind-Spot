@@ -34,11 +34,6 @@ public class BloodEffect : MonoBehaviour
     private void Start()
     {
         ResetBlood();
-
-        // TESTING ONLY:
-        // Remove this line when you want the effect
-        // to trigger only when the Jester attacks.
-        ShowBlood();
     }
 
     private void ResetBlood()
