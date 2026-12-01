@@ -128,7 +128,6 @@ public class JesterAI : MonoBehaviour
         activated = true;
         state = State.Wander;
         animator.SetBool("Idle", false);
-        animator.SetBool("Wander", true);
 
         agent.speed = wanderSpeed;
         agent.isStopped = false;
@@ -199,8 +198,6 @@ public class JesterAI : MonoBehaviour
     void DoAttack()
     {
         agent.isStopped = true;
-
-        animator.SetBool("Attack", true);
     }
 
     void KillPlayer()
@@ -275,7 +272,6 @@ public class JesterAI : MonoBehaviour
         agent.isStopped = true;
         agent.ResetPath();
 
-        animator.SetBool("Wander", false);
         animator.SetBool("Idle", true);
 
         float randomWait = Random.Range(minWanderIdleWait, maxWanderIdleWait);
@@ -287,7 +283,6 @@ public class JesterAI : MonoBehaviour
         PickWanderDestination();
 
         agent.isStopped = false;
-        animator.SetBool("Wander", true);
     }
 
     IEnumerator WaitAfterAttack()
@@ -297,10 +292,12 @@ public class JesterAI : MonoBehaviour
         agent.isStopped = true;
 
         animator.SetBool("Attack", true);
+        animator.SetBool("Investigate", false);
 
         yield return new WaitForSeconds(attackTime);
 
         animator.SetBool("Idle", true);
+        animator.SetBool("Attack", false);
         
         yield return new WaitForSeconds(wanderAttackWait);
 
