@@ -5,6 +5,7 @@ public class PlayerMovement : MonoBehaviour
 {
     [Header("Movement")]
     public float moveSpeed = 10f;
+    public float gravity = -50f;
 
     [Header("Looking")]
     public Transform cameraTransform;
@@ -14,12 +15,35 @@ public class PlayerMovement : MonoBehaviour
     public float minPitch = -80f;
     public float maxPitch = 80f;
 
+    [Header("Animation")]
+    public Animator animator;
+    public float animationDampTime = 0.1f;
+
+    private static readonly int SpeedHash = Animator.StringToHash("Speed");
+
     private CharacterController controller;
     private float pitch;
+    private float verticalVelocity;
+    private bool animatorHasSpeed;
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
+
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+
+        if (animator != null)
+        {
+            foreach (AnimatorControllerParameter p in animator.parameters)
+            {
+                if (p.nameHash == SpeedHash && p.type == AnimatorControllerParameterType.Float)
+                    animatorHasSpeed = true;
+            }
+
+            if (!animatorHasSpeed)
+                Debug.LogWarning("PlayerMovement: Morgan's Animator has no float parameter called \"Speed\", so the walk animation won't be driven.", this);
+        }
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -40,19 +64,21 @@ public class PlayerMovement : MonoBehaviour
             look += Mouse.current.delta.ReadValue() * mouseSensitivity;
 
         // Right stick: it's a rate, so it needs deltaTime
-        //if (Gamepad.current != null)
-        //{
-        //    Vector2 stick = Gamepad.current.rightStick.ReadValue();
-        //    look += stick * stickSensitivity * Time.deltaTime;
-        //}
+        if (Gamepad.current != null)
+        {
+            Vector2 stick = Gamepad.current.rightStick.ReadValue();
+            look += stick * stickSensitivity * Time.deltaTime;
+        }
 
         // Left/right turns the whole body
         transform.Rotate(Vector3.up * look.x);
 
         // Up/down tilts only the camera
         pitch = Mathf.Clamp(pitch - look.y, minPitch, maxPitch);
-        cameraTransform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
-        polaroidCameraTransform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+        if (cameraTransform != null)
+            cameraTransform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+        if (polaroidCameraTransform != null)
+            polaroidCameraTransform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
     }
 
     void HandleMovement()
@@ -63,45 +89,54 @@ public class PlayerMovement : MonoBehaviour
         if (Keyboard.current != null)
         {
             if (Keyboard.current.wKey.isPressed)
-                input.y -= 1f;
-
-            if (Keyboard.current.aKey.isPressed)
-                input.x += 1f;
-
-            if (Keyboard.current.sKey.isPressed)
                 input.y += 1f;
 
-            if (Keyboard.current.dKey.isPressed)
+            if (Keyboard.current.aKey.isPressed)
                 input.x -= 1f;
+
+            if (Keyboard.current.sKey.isPressed)
+                input.y -= 1f;
+
+            if (Keyboard.current.dKey.isPressed)
+                input.x += 1f;
         }
 
         // Controller controls
-        //if (Gamepad.current != null)
-        //{
-        //    Vector2 controllerInput = Gamepad.current.leftStick.ReadValue();
+        if (Gamepad.current != null)
+        {
+            Vector2 controllerInput = Gamepad.current.leftStick.ReadValue();
 
-        //    // D-pad support
-        //    if (Gamepad.current.dpad.left.isPressed)
-        //        controllerInput.x -= 1f;
+            // D-pad support
+            if (Gamepad.current.dpad.left.isPressed)
+                controllerInput.x -= 1f;
 
-        //    if (Gamepad.current.dpad.right.isPressed)
-        //        controllerInput.x += 1f;
+            if (Gamepad.current.dpad.right.isPressed)
+                controllerInput.x += 1f;
 
-        //    if (Gamepad.current.dpad.down.isPressed)
-        //        controllerInput.y -= 1f;
+            if (Gamepad.current.dpad.down.isPressed)
+                controllerInput.y -= 1f;
 
-        //    if (Gamepad.current.dpad.up.isPressed)
-        //        controllerInput.y += 1f;
+            if (Gamepad.current.dpad.up.isPressed)
+                controllerInput.y += 1f;
 
-        //    // Prefer controller input when it is being used
-        //    if (controllerInput.sqrMagnitude > 0.01f)
-        //        input = controllerInput;
-        //}
+            // Prefer controller input when it is being used
+            if (controllerInput.sqrMagnitude > 0.01f)
+                input = controllerInput;
+        }
 
         input = Vector2.ClampMagnitude(input, 1f);
 
-        Vector3 movement = new Vector3(input.x, 0f, input.y);
+        Vector3 movement = transform.right * input.x + transform.forward * input.y;
+
+        if (controller.isGrounded && verticalVelocity < 0f)
+            verticalVelocity = -2f;
+
+        verticalVelocity += gravity * Time.deltaTime;
+        movement.y = verticalVelocity;
 
         controller.Move(movement * moveSpeed * Time.deltaTime);
+
+        if (animator != null && animatorHasSpeed)
+            animator.SetFloat(SpeedHash, input.magnitude, animationDampTime, Time.deltaTime);
     }
 }

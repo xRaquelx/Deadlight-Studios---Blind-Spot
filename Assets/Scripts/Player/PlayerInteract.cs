@@ -9,6 +9,8 @@ public class PlayerInteract : MonoBehaviour
 
     [SerializeField] private InputActionReference interactionReference;
 
+    private InteractableOutline currentOutline;
+
     private void OnEnable()
     {
         // enabling the input action reference
@@ -21,6 +23,37 @@ public class PlayerInteract : MonoBehaviour
     {
         interactionReference.action.started -= PlayerInteracted;
         interactionReference.action.Disable();
+
+        SetCurrentOutline(null);
+    }
+
+    private void Update()
+    {
+        UpdateOutline();
+    }
+
+    private void UpdateOutline()
+    {
+        InteractableOutline lookedAt = null;
+
+        Ray ray = new Ray(playerCamera.position, playerCamera.forward);
+        if (Physics.Raycast(ray, out RaycastHit hitInfo, interactionDistance, ~0, QueryTriggerInteraction.Ignore))
+        {
+            // InParent so the collider can be on a child (like the lever handle)
+            // while the outline component sits on the root object
+            lookedAt = hitInfo.collider.GetComponentInParent<InteractableOutline>();
+        }
+
+        SetCurrentOutline(lookedAt);
+    }
+
+    private void SetCurrentOutline(InteractableOutline outline)
+    {
+        if (outline == currentOutline) return;
+
+        if (currentOutline != null) currentOutline.SetHighlight(false);
+        currentOutline = outline;
+        if (currentOutline != null) currentOutline.SetHighlight(true);
     }
 
     private void PlayerInteracted(InputAction.CallbackContext context)
