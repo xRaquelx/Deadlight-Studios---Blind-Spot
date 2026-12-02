@@ -21,6 +21,10 @@ public class PlayerMovement : MonoBehaviour
 
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
 
+    [Header("Footsteps")]
+    public float footstepInterval = 0.4f;
+    private float footstepTimer;
+
     private CharacterController controller;
     private float pitch;
     private float verticalVelocity;
@@ -138,5 +142,28 @@ public class PlayerMovement : MonoBehaviour
 
         if (animator != null && animatorHasSpeed)
             animator.SetFloat(SpeedHash, input.magnitude, animationDampTime, Time.deltaTime);
+        HandleFootsteps(input);
+    }
+
+    void HandleFootsteps(Vector2 input)
+    {
+        // Don't play footsteps if we're not grounded or moving
+        if (!controller.isGrounded || input.magnitude < 0.1f)
+        {
+            footstepTimer = 0f;
+            return;
+        }
+
+        footstepTimer -= Time.deltaTime;
+
+        if (footstepTimer <= 0f)
+        {
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlayFootstep();
+            }
+
+            footstepTimer = footstepInterval;
+        }
     }
 }

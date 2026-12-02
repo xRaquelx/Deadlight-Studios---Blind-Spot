@@ -3412,10 +3412,9 @@ MonoBehaviour:
   gearsSource: {fileID: 670340248}
   leverSource: {fileID: 1534593341}
   footsteps:
-  - {fileID: 8300000, guid: 76ae914db012a1e4f9ffefc5058d99af, type: 3}
-  - {fileID: 8300000, guid: 9e7ad7cc220046148922a58dbbf20eaf, type: 3}
-  - {fileID: 8300000, guid: 2609a07eaaffbba40b799a403ebd56d9, type: 3}
-  - {fileID: 8300000, guid: f11c347bf3a7b474997a28fe023ad7b1, type: 3}
+  - {fileID: 8300000, guid: 32a7822683e51974dae5844bdde17ab4, type: 3}
+  - {fileID: 8300000, guid: b0e6f50dd346b2448a8c969376897864, type: 3}
+  - {fileID: 8300000, guid: 166e206bb93647348bb0546b9edd2cc3, type: 3}
   machine: {fileID: 8300000, guid: 3408658e994fc2842a2ae8902f74b6c7, type: 3}
   gears: {fileID: 8300000, guid: a7c928bb4cb010849bc0d820cc3ff073, type: 3}
   lever: {fileID: 8300000, guid: f610ade4acf30404eb648e8567baf0cd, type: 3}
@@ -10207,6 +10206,7 @@ MonoBehaviour:
   maxPitch: 80
   animator: {fileID: 1841838599}
   animationDampTime: 0.1
+  footstepInterval: 0.75
 --- !u!1 &474812089
 GameObject:
   m_ObjectHideFlags: 0
@@ -12740,7 +12740,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: abac4ae682f32ce4897595bc52e7e2e3, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.554
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -29461,6 +29461,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3799168816e59427d908ada10c6da111, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1535980997}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3799168816e59427d908ada10c6da111, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1535980998}
   m_SourcePrefab: {fileID: 100100000, guid: 3799168816e59427d908ada10c6da111, type: 3}
 --- !u!1 &1535980992 stripped
 GameObject:
@@ -29558,6 +29561,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioJesterFootsteps
   footstepsSource: {fileID: 2133682}
   footstep: {fileID: 8300000, guid: 34382e57c063b8248a7b6994ad49b0b5, type: 3}
+--- !u!114 &1535980998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535980992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c91f3ee9b3ff1a4e85912358d9c47fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TriggerBlood
+  bloodEffect: {fileID: 1543655802}
 --- !u!1001 &1539425208
 PrefabInstance:
   m_ObjectHideFlags: 0
