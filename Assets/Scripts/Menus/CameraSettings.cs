@@ -3,7 +3,7 @@ using UnityEngine;
 public class CameraSettings : MonoBehaviour
 {
     public static CameraSettings Instance;
-    public bool isAuto = false;
+    public bool isAuto = true;
 
     // instance to reference in journal script
     private void Awake()

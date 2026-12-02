@@ -3,6 +3,7 @@ using System.Collections;
 using System.Diagnostics.Metrics;
 using UnityEngine;
 using UnityEngine.AI;
+using static UnityEngine.GraphicsBuffer;
 
 public class JesterAI : MonoBehaviour
 {
@@ -46,9 +47,14 @@ public class JesterAI : MonoBehaviour
     [Header("Attacking / Kill")]
     public float attackRadius = 5f;
     public float attackTime = 3f;
+    public float viewAngle = 120f;
+
+    public LayerMask obstacleMask;
+
     private bool hasKilledPlayer;
     public float wanderAttackWait = 2f;
     public PlayerKillSequence playerKillSequence;
+
 
 
     [Header("Waiting")]
@@ -208,6 +214,8 @@ public class JesterAI : MonoBehaviour
     {
         if (hasKilledPlayer) return;
 
+        if (player == null) return;
+
         hasKilledPlayer = true;
 
         agent.isStopped = true;
@@ -295,6 +303,7 @@ public class JesterAI : MonoBehaviour
         agent.isStopped = false;
     }
 
+
     IEnumerator WaitAfterAttack()
     {
         isWaiting = true;
@@ -306,17 +315,29 @@ public class JesterAI : MonoBehaviour
         animator.SetBool("Idle", false);
         animator.SetBool("Attack", true);
 
-        // Keep attacking while the lever is ON
+        // Keep attacking while the lever is ON.
         while (lever != null && lever.isOn)
         {
             yield return null;
         }
 
-        // Lever has been turned OFF
+        // IMPORTANT:
+        // Don't immediately interrupt the attack animation.
+        // Wait until the attack animation has finished playing.
+        yield return null;
+
+        AnimatorStateInfo animInfo = animator.GetCurrentAnimatorStateInfo(0);
+
+        while (animInfo.IsName("Attack") && animInfo.normalizedTime < 1f)
+        {
+            yield return null;
+            animInfo = animator.GetCurrentAnimatorStateInfo(0);
+        }
+
+        // Attack animation finished.
         animator.SetBool("Attack", false);
         animator.SetBool("Idle", true);
 
-        // Wait before wandering again
         yield return new WaitForSeconds(wanderAttackWait);
 
         animator.SetBool("Idle", false);
@@ -332,6 +353,7 @@ public class JesterAI : MonoBehaviour
 
         isWaiting = false;
     }
+
 
 
     /// <summary>
@@ -350,5 +372,15 @@ public class JesterAI : MonoBehaviour
         // Attack radius
         Gizmos.color = Color.green;
         Gizmos.DrawWireSphere(transform.position, attackRadius);
+
+        // Calculate the left and right edges of the 120-degree cone
+        Vector3 leftBoundary = Quaternion.Euler(0, -viewAngle / 2f, 0) * transform.forward;
+        Vector3 rightBoundary = Quaternion.Euler(0, viewAngle / 2f, 0) * transform.forward;
+
+        // Draw the cone lines
+        Gizmos.color = Color.hotPink;
+        Gizmos.DrawLine(transform.position, transform.position + leftBoundary * playerDetectRadius);
+        Gizmos.DrawLine(transform.position, transform.position + rightBoundary * playerDetectRadius);
+
     }
 }
