@@ -22,6 +22,7 @@ public class JesterAI : MonoBehaviour
     public Transform player;
     private NavMeshAgent agent;
     public Animator animator;
+    public LeverInteraction lever;
 
     [Header("Movement")]
     public float wanderSpeed = 1.5f;
@@ -187,7 +188,10 @@ public class JesterAI : MonoBehaviour
             agent.ResetPath();
 
             state = State.Attack;
+
+            // Start attacking
             StartCoroutine(WaitAfterAttack());
+
             return;
         }
 
@@ -296,15 +300,23 @@ public class JesterAI : MonoBehaviour
         isWaiting = true;
 
         agent.isStopped = true;
+        agent.ResetPath();
 
-        animator.SetBool("Attack", true);
         animator.SetBool("Investigate", false);
+        animator.SetBool("Idle", false);
+        animator.SetBool("Attack", true);
 
-        yield return new WaitForSeconds(attackTime);
+        // Keep attacking while the lever is ON
+        while (lever != null && lever.isOn)
+        {
+            yield return null;
+        }
 
-        animator.SetBool("Idle", true);
+        // Lever has been turned OFF
         animator.SetBool("Attack", false);
+        animator.SetBool("Idle", true);
 
+        // Wait before wandering again
         yield return new WaitForSeconds(wanderAttackWait);
 
         animator.SetBool("Idle", false);

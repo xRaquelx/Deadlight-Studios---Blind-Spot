@@ -10058,8 +10058,8 @@ GameObject:
   - component: {fileID: 468442164}
   - component: {fileID: 468442157}
   - component: {fileID: 468442156}
-  - component: {fileID: 468442154}
   - component: {fileID: 468442163}
+  - component: {fileID: 468442154}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -28950,7 +28950,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: f610ade4acf30404eb648e8567baf0cd, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -29057,7 +29057,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3799168816e59427d908ada10c6da111, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 69.3
+      value: 66.9
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3799168816e59427d908ada10c6da111, type: 3}
       propertyPath: m_LocalPosition.y
@@ -29065,7 +29065,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3799168816e59427d908ada10c6da111, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 73.2
+      value: 65.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3799168816e59427d908ada10c6da111, type: 3}
       propertyPath: m_LocalRotation.w
@@ -29482,6 +29482,7 @@ MonoBehaviour:
   state: 0
   player: {fileID: 468442162}
   animator: {fileID: 1535980994}
+  lever: {fileID: 184563823}
   wanderSpeed: 7
   chaseSpeed: 18
   wanderRadius: 60
