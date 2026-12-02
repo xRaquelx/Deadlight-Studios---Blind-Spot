@@ -1,6 +1,8 @@
-using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class JournalController : MonoBehaviour
 {
@@ -83,7 +85,74 @@ public class JournalController : MonoBehaviour
             }
         }
 
-        OpenSection(0);
+        ShowStartingSection();
+    }
+
+    void Update()
+    {
+        Gamepad pad = Gamepad.current;
+        Keyboard kb = Keyboard.current;
+
+        bool next = (pad != null && pad.rightShoulder.wasPressedThisFrame) ||
+                    (kb != null && kb.eKey.wasPressedThisFrame);
+
+        bool previous = (pad != null && pad.leftShoulder.wasPressedThisFrame) ||
+                        (kb != null && kb.qKey.wasPressedThisFrame);
+
+        if (next)
+            CycleSection(1);
+        else if (previous)
+            CycleSection(-1);
+    }
+
+    public void CycleSection(int direction)
+    {
+        if (sections.Length == 0)
+            return;
+
+        // pendingSection is where we're heading, so quick presses keep stepping forward
+        int target = (pendingSection + direction + sections.Length) % sections.Length;
+
+        OpenSection(target);
+        SelectTab(target);
+    }
+
+    public void SelectCurrentTab()
+    {
+        SelectTab(pendingSection);
+    }
+
+    void SelectTab(int sectionIndex)
+    {
+        if (EventSystem.current == null || sectionIndex < 0 || sectionIndex >= sections.Length)
+            return;
+
+        Button tab = sections[sectionIndex].tabButton;
+
+        if (tab != null)
+            EventSystem.current.SetSelectedGameObject(tab.gameObject);
+    }
+
+    void ShowStartingSection()
+    {
+        if (sections.Length == 0)
+            return;
+
+        for (int i = 0; i < sections.Length; i++)
+        {
+            bool isSelected = i == currentSection;
+
+            if (sections[i].leftContent != null)
+                sections[i].leftContent.SetActive(isSelected);
+
+            if (sections[i].rightContent != null)
+                sections[i].rightContent.SetActive(isSelected);
+        }
+
+        if (sections[currentSection].tabButton != null)
+            sections[currentSection].tabButton.transform.SetAsLastSibling();
+
+        ClearDetails();
     }
 
     public void OpenSection(int sectionIndex)
