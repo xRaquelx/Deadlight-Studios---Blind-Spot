@@ -27,6 +27,7 @@ public class LeverInteraction : MonoBehaviour, IInteractable
         // just to test
         Debug.Log("Interacting with lever");
         isOn = !isOn;
+        AudioManager.Instance.playLeverSFX();
         if (isOn)
         {
             SoundSystem.MakeSound(transform.position, 80f, SoundPriority.High);
