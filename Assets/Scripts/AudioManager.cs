@@ -7,16 +7,16 @@ public class AudioManager : MonoBehaviour
     public static AudioManager Instance { get; private set; }
 
     [Header("Audio Sources")]
-    [SerializeField] private AudioSource musicSource;
-    [SerializeField] private AudioSource uiSource;
     [SerializeField] private AudioSource playerFootstepsSource;
     [SerializeField] private AudioSource ferrisWheelSource;
     [SerializeField] private AudioSource gearsSource;
+    [SerializeField] private AudioSource leverSource;
 
     [Header("Audio Clips")]
     [SerializeField] private AudioClip[] footsteps;
     [SerializeField] private AudioClip machine;
     [SerializeField] private AudioClip gears;
+    [SerializeField] private AudioClip lever;
 
     private void Awake()
     {
@@ -30,32 +30,10 @@ public class AudioManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    //------- MUSIC----------------------------------------------
-
-    public void PlayMusic(AudioClip clip, bool loop = true)
+    public void playLeverSFX()
     {
-        if (clip == null) return;
-
-        musicSource.clip = clip;
-        musicSource.loop = loop;
-        musicSource.Play();
+        leverSource.PlayOneShot(lever);
     }
-
-    public void StopMusic()
-    {
-        musicSource.Stop();
-    }
-
-    //----- UI AUDIO---------------------------------------------
-
-    public void PlayUI(AudioClip clip)
-    {
-        if (clip == null) return;
-
-        uiSource.PlayOneShot(clip);
-    }
-
-    // 3D AUDIO
 
 
     public void PlayFootstep()
@@ -71,8 +49,6 @@ public class AudioManager : MonoBehaviour
         playerFootstepsSource.pitch = Random.Range(0.9f, 1.1f);
 
         playerFootstepsSource.PlayOneShot(clip, Random.Range(0.8f, 1.0f));
-
-        Debug.Log("Footstep played: " + clip.name);
     }
 
 
