@@ -30,7 +30,7 @@ public class LeverInteraction : MonoBehaviour, IInteractable
         AudioManager.Instance.playLeverSFX();
         if (isOn)
         {
-            SoundSystem.MakeSound(transform.position, 80f, SoundPriority.High);
+            SoundSystem.MakeSound(transform.position, 100f, SoundPriority.High);
 
         }
 
