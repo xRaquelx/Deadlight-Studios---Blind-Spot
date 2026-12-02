@@ -3412,10 +3412,9 @@ MonoBehaviour:
   gearsSource: {fileID: 670340248}
   leverSource: {fileID: 1534593341}
   footsteps:
-  - {fileID: 8300000, guid: 76ae914db012a1e4f9ffefc5058d99af, type: 3}
-  - {fileID: 8300000, guid: 9e7ad7cc220046148922a58dbbf20eaf, type: 3}
-  - {fileID: 8300000, guid: 2609a07eaaffbba40b799a403ebd56d9, type: 3}
-  - {fileID: 8300000, guid: f11c347bf3a7b474997a28fe023ad7b1, type: 3}
+  - {fileID: 8300000, guid: 32a7822683e51974dae5844bdde17ab4, type: 3}
+  - {fileID: 8300000, guid: b0e6f50dd346b2448a8c969376897864, type: 3}
+  - {fileID: 8300000, guid: 166e206bb93647348bb0546b9edd2cc3, type: 3}
   machine: {fileID: 8300000, guid: 3408658e994fc2842a2ae8902f74b6c7, type: 3}
   gears: {fileID: 8300000, guid: a7c928bb4cb010849bc0d820cc3ff073, type: 3}
   lever: {fileID: 8300000, guid: f610ade4acf30404eb648e8567baf0cd, type: 3}
@@ -10207,6 +10206,7 @@ MonoBehaviour:
   maxPitch: 80
   animator: {fileID: 1841838599}
   animationDampTime: 0.1
+  footstepInterval: 1
 --- !u!1 &474812089
 GameObject:
   m_ObjectHideFlags: 0
