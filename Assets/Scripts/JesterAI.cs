@@ -62,6 +62,9 @@ public class JesterAI : MonoBehaviour
     public float maxWanderIdleWait = 6f;
     private bool isWaiting;
 
+    private bool investigatingLever;
+    private bool returnToLever;
+
 
 
 
@@ -181,9 +184,12 @@ public class JesterAI : MonoBehaviour
 
         animator.SetBool("Attack", false);
         animator.SetBool("Kill", false);
+        animator.SetBool("Idle", false);
 
         agent.speed = chaseSpeed;
+        agent.isStopped = false;
 
+        // Play running animation while moving
         if (agent.pathPending) return;
 
         if (agent.remainingDistance <= agent.stoppingDistance + 0.2f)
@@ -193,15 +199,15 @@ public class JesterAI : MonoBehaviour
             agent.isStopped = true;
             agent.ResetPath();
 
+            animator.SetBool("Investigate", false);
+
             state = State.Attack;
 
-            // Start attacking
             StartCoroutine(WaitAfterAttack());
 
             return;
         }
 
-        agent.isStopped = false;
         animator.SetBool("Investigate", true);
     }
 
@@ -255,27 +261,45 @@ public class JesterAI : MonoBehaviour
 
     private void HearSound(Vector3 position, float radius, SoundPriority priority)
     {
-        if (!activated)
-            return;
-
-        float distance = Vector3.Distance(transform.position, position);
-
+        if (!activated) return;
 
         if (hasKilledPlayer || state == State.Kill) return;
 
-        // prioritizing
-        // basically if jester is already investigating a sound, it'll only change if the sound is higher
-        if (state == State.Investigate && priority < currentSoundPriority) return;
+        float distance = Vector3.Distance(transform.position, position);
 
         if (distance > radius) return;
 
+        if (state == State.Investigate && priority < currentSoundPriority)
+            return;
+
+        // Remember if we were investigating an active lever
+        if (priority == SoundPriority.Distraction)
+        {
+            if (lever != null && lever.isOn)
+            {
+                returnToLever = true;
+            }
+        }
+
         soundPosition = position;
         currentSoundPriority = priority;
+
+        // Only lever sounds should cause continuous attacking
+        investigatingLever = (priority == SoundPriority.High);
+
+        StopAllCoroutines();
+
+        isWaiting = false;
+
+        animator.SetBool("Attack", false);
+        animator.SetBool("Idle", false);
+        animator.SetBool("Investigate", true);
 
         state = State.Investigate;
 
         agent.speed = chaseSpeed;
         agent.stoppingDistance = soundStoppingDistance;
+
         agent.isStopped = false;
         agent.ResetPath();
         agent.SetDestination(soundPosition);
@@ -315,15 +339,16 @@ public class JesterAI : MonoBehaviour
         animator.SetBool("Idle", false);
         animator.SetBool("Attack", true);
 
-        // Keep attacking while the lever is ON.
-        while (lever != null && lever.isOn)
+        // Only wait for lever OFF if this was a lever investigation
+        if (investigatingLever)
         {
-            yield return null;
+            while (lever != null && lever.isOn)
+            {
+                yield return null;
+            }
         }
 
-        // IMPORTANT:
-        // Don't immediately interrupt the attack animation.
-        // Wait until the attack animation has finished playing.
+        // Wait for attack animation to finish
         yield return null;
 
         AnimatorStateInfo animInfo = animator.GetCurrentAnimatorStateInfo(0);
@@ -334,13 +359,37 @@ public class JesterAI : MonoBehaviour
             animInfo = animator.GetCurrentAnimatorStateInfo(0);
         }
 
-        // Attack animation finished.
         animator.SetBool("Attack", false);
         animator.SetBool("Idle", true);
 
         yield return new WaitForSeconds(wanderAttackWait);
 
         animator.SetBool("Idle", false);
+
+        // Check if we should return to the lever
+        if (returnToLever && lever != null && lever.isOn)
+        {
+            returnToLever = false;
+
+            investigatingLever = true;
+            currentSoundPriority = SoundPriority.High;
+
+            state = State.Investigate;
+
+            agent.speed = chaseSpeed;
+            agent.stoppingDistance = soundStoppingDistance;
+
+            agent.isStopped = false;
+            agent.SetDestination(lever.transform.position);
+
+            isWaiting = false;
+
+            yield break;
+        }
+
+        // Otherwise, return to wandering
+        returnToLever = false;
+        investigatingLever = false;
 
         currentSoundPriority = SoundPriority.Low;
 

@@ -64,6 +64,8 @@ public class PolaroidCamera : MonoBehaviour
         if (!cameraOut) return;
         if (journalScript.journalOpen) return;
 
+        SoundSystem.MakeSound(transform.position, 150f, SoundPriority.Distraction);
+
         Ray ray = new Ray(playerCameraPos.position, playerCameraPos.forward);
 
         if (Physics.Raycast(ray, out RaycastHit hitInfo))
