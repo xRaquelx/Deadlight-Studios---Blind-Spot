@@ -6066,7 +6066,16 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 26187044d52b09748ae102d6e7a9a5ea, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2002090754}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 26187044d52b09748ae102d6e7a9a5ea, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2002090755}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 26187044d52b09748ae102d6e7a9a5ea, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2002090756}
   m_SourcePrefab: {fileID: 100100000, guid: 26187044d52b09748ae102d6e7a9a5ea, type: 3}
 --- !u!1001 &299015345
 PrefabInstance:
@@ -11006,6 +11015,7 @@ MonoBehaviour:
   jester: {fileID: 1535980996}
   cameraTransform: {fileID: 415530857}
   killCameraPosition: {fileID: 1372583344}
+  player: {fileID: 0}
   bloodEffect: {fileID: 1543655802}
   rotationSpeed: 5
   cameraMoveSpeed: 3
@@ -18676,7 +18686,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a290c8c1a09fda428eedad40b9459a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraSettings
-  isAuto: 0
+  isAuto: 1
 --- !u!4 &908696365
 Transform:
   m_ObjectHideFlags: 0
@@ -35044,6 +35054,10 @@ MonoBehaviour:
   spawnDelay: 2
   attackRadius: 15
   attackTime: 5
+  viewAngle: 120
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 0
   wanderAttackWait: 3
   playerKillSequence: {fileID: 468442163}
   minWanderIdleWait: 4
@@ -44796,6 +44810,61 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1999860799}
   m_Mesh: {fileID: -5076798556035486163, guid: ab706e801d16240c7b8ab0096942c0b8, type: 3}
+--- !u!1 &2002090753 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 26187044d52b09748ae102d6e7a9a5ea, type: 3}
+  m_PrefabInstance: {fileID: 296703996}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &2002090754
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2002090753}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.06762397, y: 0.033914134, z: 0.054284256}
+  m_Center: {x: 0.0019705174, y: 0.00129568, z: 0.009931786}
+--- !u!114 &2002090755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2002090753}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc828ee322ca5b94780a4db4a124ef0c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VideoInteractable
+  videoPlayer: {fileID: 580893317}
+  canvas: {fileID: 1106618250}
+--- !u!114 &2002090756
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2002090753}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98e13dc54a31f08499c1dbd9fc1e281f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableOutline
+  outlineMaterial: {fileID: 2100000, guid: e26fce75edd15234185451973f912c5f, type: 2}
+  outlineColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+  outlineWidth: 4
 --- !u!1 &2003070542
 GameObject:
   m_ObjectHideFlags: 0
@@ -49484,8 +49553,8 @@ SceneRoots:
   - {fileID: 1932677437}
   - {fileID: 908696365}
   - {fileID: 1491577924}
-  - {fileID: 225367868}
   - {fileID: 166993287}
+  - {fileID: 225367868}
   - {fileID: 1093441331}
   - {fileID: 698183142}
   - {fileID: 1106618254}

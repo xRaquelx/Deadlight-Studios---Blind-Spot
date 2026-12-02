@@ -147,7 +147,7 @@ public class PlayerMovement : MonoBehaviour
 
     void HandleFootsteps(Vector2 input)
     {
-        // Don't play footsteps if we're not grounded or moving
+        // Don't make sounds if we're not grounded or moving
         if (!controller.isGrounded || input.magnitude < 0.1f)
         {
             footstepTimer = 0f;
@@ -158,10 +158,14 @@ public class PlayerMovement : MonoBehaviour
 
         if (footstepTimer <= 0f)
         {
+            // Play the actual footstep audio
             if (AudioManager.Instance != null)
             {
                 AudioManager.Instance.PlayFootstep();
             }
+
+            // Send a sound event for enemies to hear
+            SoundSystem.MakeSound(transform.position, 20f, SoundPriority.Low);
 
             footstepTimer = footstepInterval;
         }

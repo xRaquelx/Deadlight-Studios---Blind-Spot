@@ -8,6 +8,7 @@ public class PlayerKillSequence : MonoBehaviour
     [SerializeField] private Transform jester;
     [SerializeField] private Transform cameraTransform;
     [SerializeField] private Transform killCameraPosition;
+    [SerializeField] private GameObject player;
     [SerializeField] private BloodEffect bloodEffect;
 
     [Header("Settings")]
@@ -31,6 +32,8 @@ public class PlayerKillSequence : MonoBehaviour
 
     IEnumerator KillSequence()
     {
+        player.SetActive(false);
+
         // Turn player towards Jester
         Vector3 direction = jester.position - transform.position;
         direction.y = 0f;
