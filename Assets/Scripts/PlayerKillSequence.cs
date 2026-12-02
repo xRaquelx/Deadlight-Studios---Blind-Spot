@@ -13,7 +13,7 @@ public class PlayerKillSequence : MonoBehaviour
     [Header("Settings")]
     [SerializeField] private float rotationSpeed = 5f;
     [SerializeField] private float cameraMoveSpeed = 3f;
-    [SerializeField] private float bloodDelay = 4f;
+    [SerializeField] private float bloodDelay = 4.1f;
 
     private bool isBeingKilled;
 

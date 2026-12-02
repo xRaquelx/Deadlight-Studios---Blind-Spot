@@ -1,3 +1,4 @@
+using System.Reflection.PortableExecutable;
 using UnityEngine;
 
 
@@ -26,26 +27,41 @@ public class FerrisWheel : MonoBehaviour
 
     private void Update()
     {
-        if (lever.isOn)
+        // Lever just turned ON
+        if (lever.isOn && !wasOn)
         {
             stopping = false;
+
+            AudioManager.Instance.StartFerrisWheelAudio(0.5f);
+        }
+
+        if (lever.isOn)
+        {
             currentAngle += spinSpeed * Time.deltaTime;
         }
-        // if the lever was just turned off, start stopping
+
+        // Lever just turned OFF
         else if (wasOn && !lever.isOn)
         {
-            // Find the next stopping position
             targetAngle = Mathf.Ceil(currentAngle / 45f) * 45f;
             stopping = true;
         }
 
         if (stopping)
         {
-            currentAngle = Mathf.MoveTowards(currentAngle, targetAngle, spinSpeed * Time.deltaTime);
+            currentAngle = Mathf.MoveTowards(
+                currentAngle,
+                targetAngle,
+                spinSpeed * Time.deltaTime
+            );
 
+            // Wheel has reached its stopping position
             if (Mathf.Approximately(currentAngle, targetAngle))
             {
                 stopping = false;
+
+                // NOW stop the audio
+                AudioManager.Instance.StopFerrisWheelAudio(0.2f);
             }
         }
 
