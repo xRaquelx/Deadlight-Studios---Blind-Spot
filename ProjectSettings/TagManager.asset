@@ -6,6 +6,9 @@ TagManager:
   tags:
   - Photo
   - Bear
+  - Cylinder
+  - Cube
+  - Sphere
   layers:
   - Default
   - TransparentFX
@@ -13,7 +16,7 @@ TagManager:
   - Bloom
   - Water
   - UI
-  - 
+  - Player
   - 
   - 
   - 

@@ -10186,6 +10186,7 @@ MonoBehaviour:
   jester: {fileID: 1535980996}
   cameraTransform: {fileID: 415530857}
   killCameraPosition: {fileID: 1372583344}
+  player: {fileID: 1841838598}
   bloodEffect: {fileID: 1543655802}
   rotationSpeed: 5
   cameraMoveSpeed: 3
@@ -15896,13 +15897,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 869276479}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.2549992, y: -67.21001, z: 86.09}
-  m_LocalScale: {x: 53.68624, y: 53.68624, z: 53.68624}
+  m_LocalRotation: {x: -0, y: -0.23580797, z: -0, w: 0.97179973}
+  m_LocalPosition: {x: 50.4, y: -67.7, z: 40.4}
+  m_LocalScale: {x: 15.075002, y: 10.483312, z: 11.902753}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -27.279, z: 0}
 --- !u!64 &869276481
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -15996,8 +15997,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
   m_SerializedVersion: 0
   m_AgentTypeID: 0
-  m_CollectObjects: 0
-  m_Size: {x: 10, y: 10, z: 10}
+  m_CollectObjects: 1
+  m_Size: {x: 150, y: 10, z: 120}
   m_Center: {x: 0, y: 2, z: 0}
   m_LayerMask:
     serializedVersion: 2
@@ -29497,12 +29498,16 @@ MonoBehaviour:
   lever: {fileID: 184563823}
   wanderSpeed: 7
   chaseSpeed: 18
-  wanderRadius: 60
+  wanderRadius: 45
   playerDetectRadius: 15
   soundStoppingDistance: 5
-  spawnDelay: 2
+  spawnDelay: 0.5
   attackRadius: 15
   attackTime: 5
+  viewAngle: 120
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 63
   wanderAttackWait: 3
   playerKillSequence: {fileID: 468442163}
   minWanderIdleWait: 4
