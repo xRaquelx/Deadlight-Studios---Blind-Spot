@@ -72,7 +72,5 @@ public class PlayerKillSequence : MonoBehaviour
         cameraTransform.rotation = killCameraPosition.rotation;
 
         yield return new WaitForSeconds(bloodDelay);
-
-        bloodEffect.ShowBlood();
     }
 }
