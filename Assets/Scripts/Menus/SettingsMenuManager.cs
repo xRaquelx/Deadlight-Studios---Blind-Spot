@@ -24,6 +24,19 @@ public class SettingsMenuManager : MonoBehaviour
     public GameObject mainMenuSettingsButton;
     public GameObject pauseMenuSettingsButton;
 
+    [Header("Sliders")]
+    public Slider volumeSlider;
+    public Slider sensitivitySlider;
+    public PlayerMovement playerMovement;
+
+    private const string VolumeKey = "MasterVolume";
+    private const string SensitivityKey = "LookSensitivity";
+    private const float DefaultVolume = 1f;
+    private const float DefaultSensitivity = 0.5f;
+
+    private float baseMouseSensitivity;
+    private float baseStickSensitivity;
+
     public bool IsOpen { get; private set; }
     public bool BlocksPauseInput => IsOpen || Time.frameCount == closedOnFrame;
 
@@ -32,7 +45,95 @@ public class SettingsMenuManager : MonoBehaviour
 
     void Start()
     {
+        SetUpSliders();
         settingsMenu.SetActive(false);
+    }
+
+    private void SetUpSliders()
+    {
+        if (volumeSlider == null)
+            volumeSlider = FindSlider("GeneralPanel/VolumeRow/VolumeSlider");
+
+        if (sensitivitySlider == null)
+            sensitivitySlider = FindSlider("GeneralPanel/SensRow/SensSlider");
+
+        if (playerMovement == null)
+            playerMovement = FindAnyObjectByType<PlayerMovement>(FindObjectsInactive.Include);
+
+        if (playerMovement != null)
+        {
+            baseMouseSensitivity = playerMovement.mouseSensitivity;
+            baseStickSensitivity = playerMovement.stickSensitivity;
+        }
+
+        float savedVolume = PlayerPrefs.GetFloat(VolumeKey, DefaultVolume);
+        float savedSensitivity = PlayerPrefs.GetFloat(SensitivityKey, DefaultSensitivity);
+
+        if (volumeSlider != null)
+        {
+            volumeSlider.minValue = 0f;
+            volumeSlider.maxValue = 1f;
+            volumeSlider.SetValueWithoutNotify(savedVolume);
+            volumeSlider.onValueChanged.AddListener(SetVolume);
+        }
+        else
+        {
+            Debug.LogWarning("SettingsMenuManager: couldn't find the volume slider.", this);
+        }
+
+        if (sensitivitySlider != null)
+        {
+            sensitivitySlider.minValue = 0f;
+            sensitivitySlider.maxValue = 1f;
+            sensitivitySlider.SetValueWithoutNotify(savedSensitivity);
+            sensitivitySlider.onValueChanged.AddListener(SetSensitivity);
+        }
+        else
+        {
+            Debug.LogWarning("SettingsMenuManager: couldn't find the sensitivity slider.", this);
+        }
+
+        ApplyVolume(savedVolume);
+        ApplySensitivity(savedSensitivity);
+    }
+
+    private Slider FindSlider(string pathInsideSettingsMenu)
+    {
+        if (settingsMenu == null)
+            return null;
+
+        Transform found = settingsMenu.transform.Find(pathInsideSettingsMenu);
+        return found != null ? found.GetComponent<Slider>() : null;
+    }
+
+    public void SetVolume(float value)
+    {
+        ApplyVolume(value);
+        PlayerPrefs.SetFloat(VolumeKey, value);
+        PlayerPrefs.Save();
+    }
+
+    public void SetSensitivity(float value)
+    {
+        ApplySensitivity(value);
+        PlayerPrefs.SetFloat(SensitivityKey, value);
+        PlayerPrefs.Save();
+    }
+
+    private void ApplyVolume(float value)
+    {
+        AudioListener.volume = Mathf.Clamp01(value);
+    }
+
+    private void ApplySensitivity(float value)
+    {
+        if (playerMovement == null)
+            return;
+
+        float multiplier = Mathf.Pow(4f, Mathf.Clamp01(value) * 2f - 1f);
+
+        playerMovement.mouseSensitivity = baseMouseSensitivity * multiplier;
+        playerMovement.stickSensitivity = baseStickSensitivity * multiplier;
     }
 
     void Update()
