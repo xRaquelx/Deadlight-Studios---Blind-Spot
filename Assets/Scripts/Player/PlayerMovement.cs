@@ -30,6 +30,9 @@ public class PlayerMovement : MonoBehaviour
     private float verticalVelocity;
     private bool animatorHasSpeed;
 
+    [Header("Noise Meter")]
+    public NoiseMeter noiseMeter;
+
     void Start()
     {
         controller = GetComponent<CharacterController>();
@@ -166,6 +169,9 @@ public class PlayerMovement : MonoBehaviour
 
             // Send a sound event for enemies to hear
             SoundSystem.MakeSound(transform.position, 20f, SoundPriority.Low);
+
+            if (noiseMeter != null)
+                noiseMeter.AddNoise(5f);
 
             footstepTimer = footstepInterval;
         }
