@@ -1702,7 +1702,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveUI
   objectiveText: {fileID: 90661026}
-  carouselLever: {fileID: 184563823}
+  ferrisLever: {fileID: 184563823}
   crossedOutTime: 2
   mainMenuManager: {fileID: 0}
 --- !u!1 &93364604
@@ -50943,6 +50943,7 @@ SceneRoots:
   - {fileID: 1543655801}
   - {fileID: 564796414}
   - {fileID: 1406811783}
+  - {fileID: 572395956}
   - {fileID: 1219636628}
   - {fileID: 869276480}
   - {fileID: 1202217363}
@@ -50956,4 +50957,3 @@ SceneRoots:
   - {fileID: 1333539208}
   - {fileID: 1535980991}
   - {fileID: 468442162}
-  - {fileID: 572395956}

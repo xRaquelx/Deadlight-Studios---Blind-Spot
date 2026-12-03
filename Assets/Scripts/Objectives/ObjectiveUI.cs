@@ -5,7 +5,7 @@ using UnityEngine;
 public class ObjectiveUI : MonoBehaviour
 {
     [SerializeField] private TMP_Text objectiveText;
-    [SerializeField] private LeverInteraction carouselLever;
+    [SerializeField] private LeverInteraction ferrisLever;
     [SerializeField] private float crossedOutTime = 2f;
     [SerializeField] private MainMenuManager mainMenuManager;
 
@@ -20,10 +20,10 @@ public class ObjectiveUI : MonoBehaviour
         if (mainMenuManager == null)
             mainMenuManager = FindAnyObjectByType<MainMenuManager>();
 
-        if (carouselLever != null)
-            leverStartedOn = carouselLever.isOn;
+        if (ferrisLever != null)
+            leverStartedOn = ferrisLever.isOn;
 
-        objectiveText.text = "Objective\nPull the carousel lever";
+        objectiveText.text = "Objective\nPull the Ferris Wheel lever";
     }
 
     void Update()
@@ -32,7 +32,7 @@ public class ObjectiveUI : MonoBehaviour
         bool paused = Time.timeScale == 0f;
         objectiveText.enabled = !inMainMenu && !paused;
 
-        if (!done && carouselLever != null && carouselLever.isOn != leverStartedOn)
+        if (!done && ferrisLever != null && ferrisLever.isOn != leverStartedOn)
         {
             done = true;
             StartCoroutine(NextObjective());
@@ -42,10 +42,10 @@ public class ObjectiveUI : MonoBehaviour
     private IEnumerator NextObjective()
     {
         // <s> crosses the text out
-        objectiveText.text = "Objective\n<s>Pull the carousel lever</s>";
+        objectiveText.text = "Objective\n<s>Pull the Ferris Wheel lever</s>";
 
         yield return new WaitForSeconds(crossedOutTime);
 
-        objectiveText.text = "Objective\nFind what is in the carousel cart";
+        objectiveText.text = "Objective\nFind what is in the Ferris Wheel cart";
     }
 }
