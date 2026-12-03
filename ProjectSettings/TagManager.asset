@@ -6,6 +6,8 @@ TagManager:
   tags:
   - Photo
   - Bear
+  - FerrisWheel
+  - Jingles
   layers:
   - Default
   - TransparentFX
