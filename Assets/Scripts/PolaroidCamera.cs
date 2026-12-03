@@ -16,6 +16,7 @@ public class PolaroidCamera : MonoBehaviour
     [SerializeField] private Transform playerCameraPos;
     [SerializeField] private Journal journalScript;
     [SerializeField] private GameObject camera;
+    [SerializeField] private NoiseMeter noiseMeter;
 
     [Header("Polaroid Camera")]
     [SerializeField] private GameObject cameraOverlay;
@@ -70,6 +71,9 @@ public class PolaroidCamera : MonoBehaviour
         if (journalScript.journalOpen) return;
 
         SoundSystem.MakeSound(transform.position, 150f, SoundPriority.Distraction);
+
+        if (noiseMeter != null)
+            noiseMeter.AddNoise(60f);
 
         Ray ray = new Ray(playerCameraPos.position, playerCameraPos.forward);
 

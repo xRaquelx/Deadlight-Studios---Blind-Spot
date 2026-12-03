@@ -6,6 +6,7 @@ public class LeverInteraction : MonoBehaviour, IInteractable
     [SerializeField] private float speed;
     [SerializeField] private float onAngle = -30f;
     [SerializeField] private float offAngle = 30f;
+    [SerializeField] private NoiseMeter noiseMeter;
 
     public bool isOn = false;
     private Quaternion targetRotation;
@@ -31,7 +32,8 @@ public class LeverInteraction : MonoBehaviour, IInteractable
         if (isOn)
         {
             SoundSystem.MakeSound(transform.position, 100f, SoundPriority.High);
-
+            if (noiseMeter != null)
+                noiseMeter.AddNoise(75f);
         }
 
         float targetAngle = isOn ? onAngle : offAngle;
