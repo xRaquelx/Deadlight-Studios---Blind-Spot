@@ -15,11 +15,15 @@ public class PolaroidCamera : MonoBehaviour
     [Header("Other References")]
     [SerializeField] private Transform playerCameraPos;
     [SerializeField] private Journal journalScript;
+    [SerializeField] private GameObject camera;
 
-    [Header("Polaoid Camera")]
+    [Header("Polaroid Camera")]
     [SerializeField] private GameObject cameraOverlay;
     [SerializeField] private Camera polaroidCamera;
     [SerializeField] private RenderTexture photoRenderTexture;
+
+    [Header("Animation References")]
+    [SerializeField] private Animator cameraAnimator;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -54,9 +58,10 @@ public class PolaroidCamera : MonoBehaviour
 
         // if the camera is out, make it not out
         cameraOut = !cameraOut;
-        cameraOverlay.SetActive(cameraOut);
 
         // animation of pulling it out/putting away
+        cameraAnimator.SetBool("CameraOut", cameraOut);
+
     }
 
     private void TakePicture(InputAction.CallbackContext context)
@@ -74,12 +79,19 @@ public class PolaroidCamera : MonoBehaviour
 
             Debug.Log("Took picture");
 
-            if (!CameraSettings.Instance.isAuto)
+            Texture2D photo = CapturePhoto();
+
+            journalScript.AddPhoto(photographedObject.tag, photo);
+
+            // Only put camera away and open journal if Auto Journal is enabled
+            if (CameraSettings.Instance.isAuto)
             {
-                StartCoroutine(ThreeSecondPhoto(photographedObject));
-                return;
+                journalScript.OpenJournal();
+
+                cameraOut = false;
+                cameraAnimator.SetBool("CameraOut", false);
+                cameraOverlay.SetActive(false);
             }
-            StorePhoto(photographedObject);
         }
     }
 
@@ -116,13 +128,6 @@ public class PolaroidCamera : MonoBehaviour
         cameraOverlay.SetActive(false);
 
         journalScript.AddPhoto(photographedObject.tag, photo);
-    }
-
-    IEnumerator ThreeSecondPhoto(GameObject photographedObject)
-    {
-        yield return new WaitForSeconds(3.0f);
-
-        StorePhoto(photographedObject);
     }
 
     // Update is called once per frame
