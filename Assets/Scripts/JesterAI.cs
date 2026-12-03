@@ -49,7 +49,7 @@ public class JesterAI : MonoBehaviour
     [Header("Attacking / Kill")]
     public float attackRadius = 5f;
     public float attackTime = 3f;
-    public float viewAngle = 120f;
+    public float attackAnimationDuration = 5f;
 
     public LayerMask obstacleMask;
 
@@ -374,14 +374,12 @@ public class JesterAI : MonoBehaviour
         }
 
         // Wait for attack animation to finish
-        yield return null;
+        float timer = 0f;
 
-        AnimatorStateInfo animInfo = animator.GetCurrentAnimatorStateInfo(0);
-
-        while (animInfo.IsName("Attack") && animInfo.normalizedTime < 1f)
+        while (timer < attackAnimationDuration)
         {
+            timer += Time.deltaTime;
             yield return null;
-            animInfo = animator.GetCurrentAnimatorStateInfo(0);
         }
 
         animator.SetBool("Attack", false);
@@ -448,15 +446,6 @@ public class JesterAI : MonoBehaviour
         // Attack radius
         Gizmos.color = Color.green;
         Gizmos.DrawWireSphere(transform.position, attackRadius);
-
-        // Calculate the left and right edges of the 120-degree cone
-        Vector3 leftBoundary = Quaternion.Euler(0, -viewAngle / 2f, 0) * transform.forward;
-        Vector3 rightBoundary = Quaternion.Euler(0, viewAngle / 2f, 0) * transform.forward;
-
-        // Draw the cone lines
-        Gizmos.color = Color.hotPink;
-        Gizmos.DrawLine(transform.position, transform.position + leftBoundary * playerDetectRadius);
-        Gizmos.DrawLine(transform.position, transform.position + rightBoundary * playerDetectRadius);
 
     }
 }

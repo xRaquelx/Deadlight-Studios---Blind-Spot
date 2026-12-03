@@ -29,6 +29,16 @@ public class SettingsMenuManager : MonoBehaviour
     public Slider sensitivitySlider;
     public PlayerMovement playerMovement;
 
+    [Header("Noise UI Settings")]
+    public GameObject noiseMeter;
+    public GameObject indicator;
+
+    private const string NoiseUIKey = "NoiseUIType";
+
+    // 0 = Noise Meter
+    // 1 = Proximity Indicator
+    private int noiseUIType = 0;
+
     private const string VolumeKey = "MasterVolume";
     private const string SensitivityKey = "LookSensitivity";
     private const float DefaultVolume = 1f;
@@ -47,6 +57,9 @@ public class SettingsMenuManager : MonoBehaviour
     {
         SetUpSliders();
         settingsMenu.SetActive(false);
+
+        noiseUIType = PlayerPrefs.GetInt(NoiseUIKey, 0);
+        UpdateNoiseUI();
     }
 
     private void SetUpSliders()
@@ -104,6 +117,27 @@ public class SettingsMenuManager : MonoBehaviour
 
         Transform found = settingsMenu.transform.Find(pathInsideSettingsMenu);
         return found != null ? found.GetComponent<Slider>() : null;
+    }
+
+    public void SetNoiseUI(int type)
+    {
+        noiseUIType = Mathf.Clamp(type, 0, 1);
+
+        PlayerPrefs.SetInt(NoiseUIKey, noiseUIType);
+        PlayerPrefs.Save();
+
+        UpdateNoiseUI();
+    }
+
+    private void UpdateNoiseUI()
+    {
+        // Noise Meter
+        if (noiseMeter != null)
+            noiseMeter.SetActive(noiseUIType == 0);
+
+        // Proximity Indicator
+        if (indicator != null)
+            indicator.SetActive(noiseUIType == 1);
     }
 
     public void SetVolume(float value)
