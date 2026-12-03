@@ -13,16 +13,15 @@ public class Journal : MonoBehaviour
 
     [SerializeField] private PolaroidCamera polaroidCamera;
 
+    [SerializeField] private RawImage ferrisWheelPhoto;
+    [SerializeField] private RawImage jinglesPhoto;
+
     [Header("Journal Controls")]
     [SerializeField] private JournalController journalController;
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private PlayerInteract playerInteract;
 
     private bool usingController;
-
-    [SerializeField] private RawImage cubePhoto;
-    [SerializeField] private RawImage spherePhoto;
-    [SerializeField] private RawImage cylinderPhoto;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -96,6 +95,22 @@ public class Journal : MonoBehaviour
         journalOpen = false;
 
         UpdateJournalControls();
+    }
+
+    // checks the photos tag 
+    public void AddPhoto(string photoTag, Texture2D photo)
+    {
+        switch (photoTag)
+        {
+            case "FerrisWheel":
+                ferrisWheelPhoto.texture = photo;
+                break;
+            case "Jingles":
+                jinglesPhoto.texture = photo;
+                break;
+            default:
+                break;
+        }
     }
 
     private void UpdateJournalControls()
@@ -174,24 +189,5 @@ public class Journal : MonoBehaviour
             return true;
 
         return false;
-    }
-
-    // checks the photos tag 
-    public void AddPhoto(string photoTag, Texture2D photo)
-    {
-        switch (photoTag)
-        {
-            case "Cube":
-                cubePhoto.texture = photo;
-                break;
-            case "Sphere":
-                spherePhoto.texture = photo;
-                break;
-            case "Cylinder":
-                cylinderPhoto.texture = photo;
-                break;
-            default:
-                break;
-        }
     }
 }
