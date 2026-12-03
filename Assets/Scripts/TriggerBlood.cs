@@ -7,5 +7,9 @@ public class TriggerBlood : MonoBehaviour
     public void ShowBlood()
     {
         bloodEffect.ShowBlood();
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayDeath();
+        }
     }
 }

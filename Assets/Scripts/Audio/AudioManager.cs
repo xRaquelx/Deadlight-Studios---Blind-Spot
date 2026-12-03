@@ -8,7 +8,7 @@ public class AudioManager : MonoBehaviour
 
     [Header("Audio Sources")]
     [SerializeField] private AudioSource playerFootstepsSource;
-    [SerializeField] private AudioSource playerVoiceLineSource;
+    [SerializeField] private AudioSource playerSource;
     [SerializeField] private AudioSource ferrisWheelSource;
     [SerializeField] private AudioSource gearsSource;
     [SerializeField] private AudioSource leverSource;
@@ -19,6 +19,8 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip gears;
     [SerializeField] private AudioClip lever;
     [SerializeField] private AudioClip wonderWhatsUpThere;
+    [SerializeField] private AudioClip camera;
+    [SerializeField] private AudioClip death;
 
     private void Awake()
     {
@@ -32,17 +34,29 @@ public class AudioManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    public void playLeverSFX()
+    public void PlayLeverSFX()
     {
         if (leverSource == null) return;
         leverSource.PlayOneShot(lever);
     }
 
-    public void playWonderVoiceLine()
+    public void PlayWonderVoiceLine()
     {
-        if (playerVoiceLineSource == null) return;
-        playerVoiceLineSource.PlayOneShot(wonderWhatsUpThere);
+        if (playerSource == null) return;
+        playerSource.PlayOneShot(wonderWhatsUpThere);
     }
+
+    public void PlayCamera()
+    {
+        if (playerSource == null) return;
+        playerSource.PlayOneShot(camera);
+    }
+    public void PlayDeath()
+    {
+        if (playerSource == null) return;
+        playerSource.PlayOneShot(death);
+    }
+
 
 
     public void PlayFootstep()

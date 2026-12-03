@@ -3621,7 +3621,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   playerFootstepsSource: {fileID: 684758790}
-  playerVoiceLineSource: {fileID: 940867400}
+  playerSource: {fileID: 940867400}
   ferrisWheelSource: {fileID: 1100027308}
   gearsSource: {fileID: 670340248}
   leverSource: {fileID: 1534593341}
@@ -3633,6 +3633,8 @@ MonoBehaviour:
   gears: {fileID: 8300000, guid: a7c928bb4cb010849bc0d820cc3ff073, type: 3}
   lever: {fileID: 8300000, guid: f610ade4acf30404eb648e8567baf0cd, type: 3}
   wonderWhatsUpThere: {fileID: 8300000, guid: d06ffea5c49ee4f16875e55b879ea5da, type: 3}
+  camera: {fileID: 0}
+  death: {fileID: 0}
 --- !u!1 &172769520
 GameObject:
   m_ObjectHideFlags: 0
@@ -19802,7 +19804,7 @@ GameObject:
   - component: {fileID: 940867399}
   - component: {fileID: 940867400}
   m_Layer: 0
-  m_Name: VoiceLines
+  m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -35908,7 +35910,7 @@ MonoBehaviour:
   spawnDelay: 10
   attackRadius: 15
   attackTime: 5
-  viewAngle: 120
+  attackAnimationDuration: 5
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
