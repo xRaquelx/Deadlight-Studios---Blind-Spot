@@ -3,6 +3,7 @@ using System.Collections;
 using System.Diagnostics.Metrics;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UI;
 using static UnityEngine.GraphicsBuffer;
 
 public class JesterAI : MonoBehaviour
@@ -24,6 +25,7 @@ public class JesterAI : MonoBehaviour
     private NavMeshAgent agent;
     public Animator animator;
     public LeverInteraction lever;
+    public Image awarenessIndicator;
 
     [Header("Movement")]
     public float wanderSpeed = 1.5f;
@@ -68,6 +70,7 @@ public class JesterAI : MonoBehaviour
 
 
 
+
     // these are for the hearing sound events from the sound system script
     private void OnEnable()
     {
@@ -94,6 +97,8 @@ public class JesterAI : MonoBehaviour
 
     void Update()
     {
+        UpdateAwarenessIndicator();
+
         if (!activated)
         {
             if (Time.time >= spawnAt)
@@ -305,6 +310,26 @@ public class JesterAI : MonoBehaviour
         agent.SetDestination(soundPosition);
     }
 
+    // --------- AWARENESS INDICATOR ------------------------------------------------------------------
+    void UpdateAwarenessIndicator()
+    {
+        switch (state)
+        {
+            case State.Idle:
+            case State.Wander:
+                awarenessIndicator.color = Color.green;
+                break;
+
+            case State.Investigate:
+                awarenessIndicator.color = Color.yellow;
+                break;
+
+            case State.Attack:
+            case State.Kill:
+                awarenessIndicator.color = Color.red;
+                break;
+        }
+    }
 
 
     // --------- COROUTINES / WAITING -----------------------------------------------------------------
