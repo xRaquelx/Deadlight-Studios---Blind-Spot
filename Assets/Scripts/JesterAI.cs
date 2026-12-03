@@ -387,7 +387,9 @@ public class JesterAI : MonoBehaviour
         animator.SetBool("Attack", false);
         animator.SetBool("Idle", true);
 
-        yield return new WaitForSeconds(wanderAttackWait);
+        float randomWait = Random.Range(minWanderIdleWait, maxWanderIdleWait);
+
+        yield return new WaitForSeconds(randomWait);
 
         animator.SetBool("Idle", false);
 

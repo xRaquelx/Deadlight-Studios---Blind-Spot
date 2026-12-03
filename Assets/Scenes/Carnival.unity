@@ -10361,12 +10361,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 437974091}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 48.37, y: 44.56, z: -39.53}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: 0.25802153, z: -0, w: 0.9661392}
+  m_LocalPosition: {x: -0.00013981061, y: -0.003337048, z: 0.0013640727}
+  m_LocalScale: {x: 0.00017046568, y: 0.00017046568, z: 0.00017046568}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1689574829}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &438414345
 GameObject:
@@ -18213,7 +18213,7 @@ Transform:
   m_GameObject: {fileID: 869276479}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.23581202, z: 0, w: 0.9717987}
-  m_LocalPosition: {x: 50.4, y: -67.21001, z: 40.4}
+  m_LocalPosition: {x: 43.7, y: -67.21001, z: 37}
   m_LocalScale: {x: 15.075, y: 10.48331, z: 11.90275}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -18326,7 +18326,7 @@ MonoBehaviour:
   m_OverrideTileSize: 0
   m_TileSize: 256
   m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.16666667
+  m_VoxelSize: 0.5
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: 373e08cce15aca6409cd88acc4f635ad, type: 2}
   m_BuildHeightMesh: 0
@@ -20952,12 +20952,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 986714706}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.24307019, z: -0, w: 0.97000873}
-  m_LocalPosition: {x: 51.8, y: 49.8, z: -44.4}
-  m_LocalScale: {x: 79.1174, y: 79.1174, z: 79.1174}
+  m_LocalRotation: {x: -0, y: 0.015443519, z: -0, w: 0.9998808}
+  m_LocalPosition: {x: -0.000046862755, y: -0.002443809, z: 0.00035292938}
+  m_LocalScale: {x: 0.013486802, y: 0.013486802, z: 0.013486802}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1689574829}
   m_LocalEulerAnglesHint: {x: 0, y: -28.136, z: 0}
 --- !u!1 &998227677
 GameObject:
@@ -38919,6 +38919,8 @@ Transform:
   - {fileID: 1424881420}
   - {fileID: 482631646}
   - {fileID: 414106461}
+  - {fileID: 437974094}
+  - {fileID: 986714710}
   m_Father: {fileID: 790466401}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1692248794
@@ -50328,14 +50330,12 @@ SceneRoots:
   - {fileID: 869276480}
   - {fileID: 1202217363}
   - {fileID: 2130576340}
-  - {fileID: 437974094}
   - {fileID: 1184880189}
   - {fileID: 323055959}
   - {fileID: 322764852}
   - {fileID: 1352620174}
   - {fileID: 87456953}
   - {fileID: 184563820}
-  - {fileID: 986714710}
   - {fileID: 1333539208}
   - {fileID: 1535980991}
   - {fileID: 468442162}
