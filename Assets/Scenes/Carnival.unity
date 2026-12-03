@@ -3633,8 +3633,8 @@ MonoBehaviour:
   gears: {fileID: 8300000, guid: a7c928bb4cb010849bc0d820cc3ff073, type: 3}
   lever: {fileID: 8300000, guid: f610ade4acf30404eb648e8567baf0cd, type: 3}
   wonderWhatsUpThere: {fileID: 8300000, guid: d06ffea5c49ee4f16875e55b879ea5da, type: 3}
-  camera: {fileID: 0}
-  death: {fileID: 0}
+  camera: {fileID: 8300000, guid: 3173cafabb03c134bbfc515028ddcc32, type: 3}
+  death: {fileID: 8300000, guid: 0a14800d5da1c0542866971606109f33, type: 3}
 --- !u!1 &172769520
 GameObject:
   m_ObjectHideFlags: 0
