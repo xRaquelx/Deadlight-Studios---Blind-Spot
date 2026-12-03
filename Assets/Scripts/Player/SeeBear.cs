@@ -21,7 +21,7 @@ public class SeeBear : MonoBehaviour
         {
             if (hit.collider.CompareTag("Bear"))
             {
-                AudioManager.Instance.playWonderVoiceLine();
+                AudioManager.Instance.PlayWonderVoiceLine();
                 enabled = false;
                 trigger.SetActive(false);
             }

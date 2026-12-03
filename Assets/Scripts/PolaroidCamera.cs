@@ -72,6 +72,11 @@ public class PolaroidCamera : MonoBehaviour
 
         SoundSystem.MakeSound(transform.position, 150f, SoundPriority.Distraction);
 
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayCamera();
+        }
+
         if (noiseMeter != null)
             noiseMeter.AddNoise(60f);
 
